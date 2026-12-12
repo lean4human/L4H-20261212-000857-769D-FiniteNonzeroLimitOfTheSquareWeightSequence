@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-000857-769D-FiniteNonzeroLimitOfTheSquareWeightSequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Conjecture that there exists a real number $L\\ne 0$ such that\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{2^n(n!)^2}=L.\n$$\n\nThe second comment reports $\\frac{a(1000)}{2^{1000}(1000!)^2}\\approx 0.382102660872332$. The third comment, by Vaclav Kotesovec, gives $0.3826765335026818528153913189789551639080451893299\\ldots$ as a numerical estimate of the limit.",
+          "title": "Finite nonzero limit for the normalized coefficients of OEIS A397346",
+          "value": "This conjecture asks whether the factorially normalized coefficients of the defining formal power series converge to a finite nonzero limit."
+        },
+        "zh": {
+          "statement": "猜想存在实数 $L\\ne 0$，使得\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{2^n(n!)^2}=L.\n$$\n\n评论第二条给出 $\\frac{a(1000)}{2^{1000}(1000!)^2}\\approx 0.382102660872332$。Vaclav Kotesovec 在第三条评论中给出极限的数值估计 $0.3826765335026818528153913189789551639080451893299\\ldots$。",
+          "title": "OEIS A397346 归一化系数的有限非零极限",
+          "value": "该猜想询问定义形式幂级数的系数经阶乘归一化后是否收敛到有限非零极限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "The second item under Comments in Hanna’s OEIS entry A397346. The entry name, offset, and opening line under Formula specify the generating function. The third comment gives a numerical estimate.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is the listed author of the entry. Vaclav Kotesovec contributed the numerical refinement in the third comment.",
+        "revision": "0ba2ae582896e2d58cdf4c1256e4382c87904678",
+        "sha256": "3e8f57f5c51d21aad107919a4477b4f317723fac3251e8146da2517c16486a58"
+      },
+      "state": "preparing",
+      "target_digest": "fa05c049e56a2f4551ce2dda975c50b4d4d9f57635fa5e6435f59627ad026252"
+    }
+  }
 }
