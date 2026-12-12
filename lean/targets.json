@@ -24,6 +24,30 @@
           "value": "该猜想询问定义形式幂级数的系数经阶乘归一化后是否收敛到有限非零极限。"
         }
       },
+      "review": {
+        "boundary_cases": "The series inside the exponential has constant coefficient zero and linear coefficient one. The quotient is defined at every natural index, including zero because zero factorial and two to the zeroth power both equal one.",
+        "correspondence": {
+          "conclusion": "There exists a real limit distinct from zero and the entire normalized sequence converges to it as the natural index tends to infinity.",
+          "correspondence": "The fixed upstream equivalence identifies the integer sequence defined by the source with the sequence in the existential target. The real limit clause then applies to that same sequence.",
+          "definitions": "The entry name and the opening line of the formulas define the ordinary generating series from index zero by a formal exponential. The Lean equality takes place over the rationals and uses the same coefficient weights.",
+          "hypotheses": "The coefficients are integers indexed by natural numbers and must satisfy the defining formal identity. The exact source correspondence at parameter two supplies a unique such sequence.",
+          "reviewer": "site-review-xrSgrzQLMTxzh_f9c8k1TqFvO7SbuHWneMz2KbKnamQ",
+          "scope": "The limit conjecture occurs in the second comment. Its sample and the third comment’s estimate provide numerical context. The first comment poses the separately registered residue conjecture.",
+          "source_statement": "The second comment of Hanna’s OEIS entry A397346 conjectures a finite nonzero limit for the sequence divided by two to the index power times the squared factorial."
+        },
+        "dependencies": "The frozen statement imports Mathlib for formal power series, factorial and real convergence. The fixed upstream source equivalence is evidence for the sequence definition and its uniqueness.",
+        "domains": "Natural numbers index the integer coefficients. Rational numbers are used in the generating series and real numbers are used in the quotient and its limit.",
+        "evidence": {
+          "audit_sha256": "fc6b58f7ab2c8554ab8bef79a74156fe302c8ced946155149ee466645922cc79",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e3efcd06042c17a8694a896bdecf4c92608ec8d7b16edaa745af2ca20017d8f"
+        },
+        "nonvacuity": "The source correspondence supplies an integer sequence satisfying the identity. The target still requires an actual nonzero real limit and convergence of the full quotient sequence.",
+        "preparer": "site-publication-0ba2ae582896e2d58cdf4c1256e4382c87904678",
+        "reviewer": "site-review-xrSgrzQLMTxzh_f9c8k1TqFvO7SbuHWneMz2KbKnamQ",
+        "source_sha256": "3e8f57f5c51d21aad107919a4477b4f317723fac3251e8146da2517c16486a58",
+        "target_digest": "fa05c049e56a2f4551ce2dda975c50b4d4d9f57635fa5e6435f59627ad026252"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "0ba2ae582896e2d58cdf4c1256e4382c87904678",
         "sha256": "3e8f57f5c51d21aad107919a4477b4f317723fac3251e8146da2517c16486a58"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fa05c049e56a2f4551ce2dda975c50b4d4d9f57635fa5e6435f59627ad026252"
     }
   }
