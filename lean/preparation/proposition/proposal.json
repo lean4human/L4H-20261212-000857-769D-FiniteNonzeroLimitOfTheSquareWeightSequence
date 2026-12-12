@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the integer sequence starting at $n=0$ whose ordinary generating function satisfies the following identity of formal power series over $\\mathbb{Q}$.\n\n$$\nA(x)=\\sum_{n\\ge 0}a(n)x^n\n=\\exp\\!\\left(x+\\sum_{n\\ge 2}\\frac{2n^2-1}{2n^2}\\,a(n)x^n\\right).\n$$",
+      "id": "sequence-and-definition",
+      "lean_fragment": "  ∃ (a : ℕ → ℤ) (L : ℝ),\n    (PowerSeries.mk (fun n => (a n : ℚ)) =\n      (PowerSeries.exp ℚ).subst\n        (PowerSeries.mk (fun n =>\n          if n = 0 then (0 : ℚ)\n          else if n = 1 then 1\n          else (2 * (n : ℚ) ^ 2 - 1) * (a n : ℚ) / (2 * (n : ℚ) ^ 2)))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Conjecture that there exists a real number $L\\ne 0$ such that",
+      "id": "nonzero-real-limit",
+      "lean_fragment": "  ∃ (a : ℕ → ℤ) (L : ℝ),\n    (PowerSeries.mk (fun n => (a n : ℚ)) =\n      (PowerSeries.exp ℚ).subst\n        (PowerSeries.mk (fun n =>\n          if n = 0 then (0 : ℚ)\n          else if n = 1 then 1\n          else (2 * (n : ℚ) ^ 2 - 1) * (a n : ℚ) / (2 * (n : ℚ) ^ 2)))) ∧\n    L ≠ 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{2^n(n!)^2}=L.\n$$",
+      "id": "normalized-convergence",
+      "lean_fragment": "    Filter.Tendsto\n      (fun n : ℕ => (a n : ℝ) / ((2 : ℝ) ^ n * (Nat.factorial n : ℝ) ^ 2))\n      Filter.atTop (nhds L)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0ba2ae582896e2d58cdf4c1256e4382c87904678",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement fixes the ordinary generating function of the integer sequence and expresses convergence of the normalized coefficients over all natural indices to a nonzero real limit.",
+      "credit": "Paul D. Hanna is the credited author of OEIS A397346, whose second comment records the conjecture. Vaclav Kotesovec supplied the more precise numerical estimate in the third comment.",
+      "motivation": "The defining exponential gives the integer coefficients of OEIS A397346. The conjecture asks whether their growth is asymptotic to a finite nonzero real multiple of two to the index power times the square of the factorial of the index.",
+      "statement": "Conjecture that there exists a real number $L\\ne 0$ such that\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{2^n(n!)^2}=L.\n$$\n\nThe second comment reports $\\frac{a(1000)}{2^{1000}(1000!)^2}\\approx 0.382102660872332$. The third comment, by Vaclav Kotesovec, gives $0.3826765335026818528153913189789551639080451893299\\ldots$ as a numerical estimate of the limit.",
+      "title": "Finite nonzero limit for the normalized coefficients of OEIS A397346"
+    },
+    "zh": {
+      "contribution": "形式化命题固定整数数列的普通生成函数，并断言归一化系数沿全体自然数下标收敛到一个非零实数。",
+      "credit": "Paul D. Hanna 是条目 A397346 署名作者，猜想见条目第二条评论。Vaclav Kotesovec 在第三条评论中给出了更精细的数值估计。",
+      "motivation": "整数数列在线百科全书条目 A397346 通过形式指数确定各项系数。猜想询问这些系数的增长量是否渐近于二的下标次幂与下标阶乘平方之积的有限非零实数倍。",
+      "statement": "猜想存在实数 $L\\ne 0$，使得\n\n$$\n\\lim_{n\\to\\infty}\\frac{a(n)}{2^n(n!)^2}=L.\n$$\n\n评论第二条给出 $\\frac{a(1000)}{2^{1000}(1000!)^2}\\approx 0.382102660872332$。Vaclav Kotesovec 在第三条评论中给出极限的数值估计 $0.3826765335026818528153913189789551639080451893299\\ldots$。",
+      "title": "OEIS A397346 归一化系数的有限非零极限"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-000857-769D-FiniteNonzeroLimitOfTheSquareWeightSequence",
+  "review_scope": {
+    "boundary_cases": "The series inside the exponential has constant coefficient zero and linear coefficient one. The quotient is defined at every natural index, including zero because zero factorial and two to the zeroth power both equal one.",
+    "correspondence": {
+      "conclusion": "There exists a real limit distinct from zero and the entire normalized sequence converges to it as the natural index tends to infinity.",
+      "correspondence": "The fixed upstream equivalence identifies the integer sequence defined by the source with the sequence in the existential target. The real limit clause then applies to that same sequence.",
+      "definitions": "The entry name and the opening line of the formulas define the ordinary generating series from index zero by a formal exponential. The Lean equality takes place over the rationals and uses the same coefficient weights.",
+      "hypotheses": "The coefficients are integers indexed by natural numbers and must satisfy the defining formal identity. The exact source correspondence at parameter two supplies a unique such sequence.",
+      "reviewer": "site-review-xrSgrzQLMTxzh_f9c8k1TqFvO7SbuHWneMz2KbKnamQ",
+      "scope": "The limit conjecture occurs in the second comment. Its sample and the third comment’s estimate provide numerical context. The first comment poses the separately registered residue conjecture.",
+      "source_statement": "The second comment of Hanna’s OEIS entry A397346 conjectures a finite nonzero limit for the sequence divided by two to the index power times the squared factorial."
+    },
+    "dependencies": "The frozen statement imports Mathlib for formal power series, factorial and real convergence. The fixed upstream source equivalence is evidence for the sequence definition and its uniqueness.",
+    "domains": "Natural numbers index the integer coefficients. Rational numbers are used in the generating series and real numbers are used in the quotient and its limit.",
+    "nonvacuity": "The source correspondence supplies an integer sequence satisfying the identity. The target still requires an actual nonzero real limit and convergence of the full quotient sequence.",
+    "preparer": "site-publication-0ba2ae582896e2d58cdf4c1256e4382c87904678",
+    "reviewer": "site-review-xrSgrzQLMTxzh_f9c8k1TqFvO7SbuHWneMz2KbKnamQ",
+    "source_sha256": "3e8f57f5c51d21aad107919a4477b4f317723fac3251e8146da2517c16486a58",
+    "target_digest": "fa05c049e56a2f4551ce2dda975c50b4d4d9f57635fa5e6435f59627ad026252"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "The second item under Comments in Hanna’s OEIS entry A397346. The entry name, offset, and opening line under Formula specify the generating function. The third comment gives a numerical estimate.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is the listed author of the entry. Vaclav Kotesovec contributed the numerical refinement in the third comment.",
+    "revision": "0ba2ae582896e2d58cdf4c1256e4382c87904678",
+    "sha256": "3e8f57f5c51d21aad107919a4477b4f317723fac3251e8146da2517c16486a58"
+  },
+  "source_digest": "3e8f57f5c51d21aad107919a4477b4f317723fac3251e8146da2517c16486a58",
+  "sources": {
+    "README.md": {
+      "sha256": "3e8f57f5c51d21aad107919a4477b4f317723fac3251e8146da2517c16486a58"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (a : ℕ → ℤ) (L : ℝ),\n    (PowerSeries.mk (fun n => (a n : ℚ)) =\n      (PowerSeries.exp ℚ).subst\n        (PowerSeries.mk (fun n =>\n          if n = 0 then (0 : ℚ)\n          else if n = 1 then 1\n          else (2 * (n : ℚ) ^ 2 - 1) * (a n : ℚ) / (2 * (n : ℚ) ^ 2)))) ∧\n    L ≠ 0 ∧\n    Filter.Tendsto\n      (fun n : ℕ => (a n : ℝ) / ((2 : ℝ) ^ n * (Nat.factorial n : ℝ) ^ 2))\n      Filter.atTop (nhds L)\n",
+    "state": "preparing",
+    "target_digest": "fa05c049e56a2f4551ce2dda975c50b4d4d9f57635fa5e6435f59627ad026252"
+  },
+  "target_id": "proposition"
+}

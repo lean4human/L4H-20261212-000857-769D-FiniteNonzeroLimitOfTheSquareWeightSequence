@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inner series has explicit coefficients zero and one at degrees zero and one, as required for the formal substitution. The summation weight applies at every degree from two onward.",
+      "clause": "sequence-and-definition",
+      "conclusion": "This conjunct singles out the coefficient sequence of A397346. Satisfying it supplies the input for the separate nonzero limit and convergence conjuncts.",
+      "definitions": "The rational series built from the integer coefficients is equated to the formal exponential composed with the series whose constant and linear coefficients are zero and one and whose higher coefficients carry the stated weight.",
+      "dependencies": "The target uses the Mathlib constructor and exponential substitution. The fixed source equivalence at parameter two establishes the interpretation of the integer witness.",
+      "hypotheses": "The sequence must satisfy the generating function equality with the original rational weights. The same sequence is used throughout the target.",
+      "nonvacuity": "At parameter two the source equivalence gives an integer sequence and identifies any rational sequence satisfying the same identity with its coefficientwise image.",
+      "quantifiers": "The target existentially binds one integer sequence defined at every natural index, together with a real witness used in the limit clauses.",
+      "scope_and_credit": "Paul D. Hanna’s OEIS entry supplies the definition in its name and formula section. The modulo eight comment concerns a separate question about the same sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is excluded by the explicit inequality. The source permits a finite nonzero limit of either sign, and the reported positive decimals are estimates.",
+      "clause": "nonzero-real-limit",
+      "conclusion": "The finite nonzero clause gives the type and nonvanishing of the limit whose existence is conjectured in the second OEIS comment.",
+      "definitions": "The limit witness is an ordinary real number, which represents finiteness, and the inequality excludes the real number zero.",
+      "dependencies": "The target uses the real numbers and the ordinary inequality relation from Mathlib. The numerical estimates supply context for the size of the witness.",
+      "hypotheses": "The witness is associated with the integer sequence satisfying the rational formal identity. No assumed convergence or sign restriction is needed to state the conjecture.",
+      "nonvacuity": "The real witness must be the limit of the specified sequence. Choosing an arbitrary nonzero real number would leave that convergence obligation unresolved.",
+      "quantifiers": "The target binds the existence of a real number and requires that witness to be different from zero. Its convergence clause uses the same witness.",
+      "scope_and_credit": "The second comment in Hanna’s entry states the conjecture. The third comment credits Vaclav Kotesovec for the more precise numerical estimate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each denominator is positive for a natural index. At index zero it equals one, and no shift or restriction on the sequence is needed to form the limit.",
+      "clause": "normalized-convergence",
+      "conclusion": "The normalized quotient sequence tends to the neighborhood filter of the real witness, expressing the exact convergence conjectured in the source.",
+      "definitions": "The term at each index is its integer coefficient cast to the reals and divided by two to that index power times the square of its natural factorial cast to the reals.",
+      "dependencies": "The target uses Mathlib’s real arithmetic, natural factorial, and filter convergence with the atTop filter and real neighborhood filter.",
+      "hypotheses": "The quotient uses the same integer sequence fixed by the formal power series identity. The real witness is the one required to be nonzero.",
+      "nonvacuity": "A finite calculation at index one thousand does not settle eventual convergence. The filter asserts convergence for the full natural sequence.",
+      "quantifiers": "The convergence filter uses all sufficiently large natural indices and a single real limit witness. This is the natural index tending to infinity in the source.",
+      "scope_and_credit": "Hanna’s entry gives the normalizing factor and the conjectured limit. Kotesovec’s estimate and the finite sample provide numerical evidence for this original question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e3efcd06042c17a8694a896bdecf4c92608ec8d7b16edaa745af2ca20017d8f",
+  "repository": "lean4human/L4H-20261212-000857-769D-FiniteNonzeroLimitOfTheSquareWeightSequence",
+  "reviewer_operation": "site-review-xrSgrzQLMTxzh_f9c8k1TqFvO7SbuHWneMz2KbKnamQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS entry name, offset, and initial formula determine the integer coefficient sequence. The second comment specifies the normalizing factor and conjectures convergence to a finite nonzero real number. The frozen manuscript and Lean target retain all these obligations. The third comment gives a numerical refinement. The first comment is the separate modulo eight problem. The fixed source equivalence establishes existence and uniqueness of the coefficient sequence used by the target.",
+  "source_digest": "3e8f57f5c51d21aad107919a4477b4f317723fac3251e8146da2517c16486a58",
+  "target_id": "proposition"
+}
